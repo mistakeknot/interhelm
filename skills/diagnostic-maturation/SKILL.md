@@ -1,6 +1,6 @@
 ---
 name: diagnostic-maturation
-description: "Use when evolving a basic diagnostic server scaffold into a production-grade operator toolkit. Guides 6 maturation levels (domain health → smoke tests → assert language → CLI formatting → diff engine → REPL+watch) with verification gates."
+description: "Use when evolving a basic diagnostic server scaffold into a production-grade operator toolkit. Guides 6 maturation levels (domain health → smoke tests → assert language → CLI formatting → diff engine → REPL+watch) with verification gates, and supports audit/assessment mode for existing diagnostic servers."
 ---
 
 # interhelm:diagnostic-maturation — Diagnostic Server Maturation Guide
