@@ -1,0 +1,40 @@
+{
+  "name": "interhelm",
+  "version": "0.2.4",
+  "description": "Agent-as-operator runtime diagnostics — teaches agents to observe and control running applications via diagnostic HTTP servers and CLI tools.",
+  "license": "MIT",
+  "keywords": [
+    "runtime",
+    "diagnostics",
+    "observability",
+    "health-check",
+    "operator",
+    "native-apps"
+  ],
+  "author": "mistakeknot",
+  "interface": {
+    "displayName": "interhelm",
+    "shortDescription": "Agent-as-operator runtime diagnostics — teaches agents to observe and control running applications via diagnostic HTT..."
+  },
+  "skills": "./skills/",
+  "hooks": [
+    {
+      "event": "PostToolUse",
+      "matcher": "mcp__plugin_tuivision_tuivision__get_screenshot",
+      "command": "${KIMI_PLUGIN_ROOT}/hooks/browser-on-native.sh",
+      "timeout": 5
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "command": "${KIMI_PLUGIN_ROOT}/hooks/auto-health-check.sh",
+      "timeout": 10
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "command": "${KIMI_PLUGIN_ROOT}/hooks/cuj-reminder.sh",
+      "timeout": 5
+    }
+  ]
+}
