@@ -1,6 +1,6 @@
 ---
 name: runtime-diagnostics
-description: "Use when verifying a running native app works after code changes, you cannot use browser DevTools, or need to check runtime state without screenshots. Guides scaffolding a diagnostic HTTP server with Health, Diff, Assert, and Smoke Test patterns for Tauri/Electron apps."
+description: "Use when verifying a running native app after code changes, browser DevTools is unavailable, or runtime state needs checking without screenshots. Scaffolds diagnostic HTTP Health, Diff, Assert, Smoke Test, and semantic UI state endpoints, including Tauri/Electron apps."
 ---
 
 # interhelm:runtime-diagnostics — Runtime Diagnostic Server Scaffolding
