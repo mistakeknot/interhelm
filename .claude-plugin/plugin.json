@@ -14,6 +14,7 @@
     "native-apps"
   ],
   "skills": [
+    "./skills/aleph-diagnostics",
     "./skills/runtime-diagnostics",
     "./skills/smoke-test-design",
     "./skills/cuj-verification",

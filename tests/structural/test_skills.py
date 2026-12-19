@@ -7,8 +7,8 @@ from pathlib import Path
 def test_skill_count(skills_dir):
     """Expected number of skills."""
     skills = list(skills_dir.glob("*/SKILL.md"))
-    assert len(skills) == 4, (
-        f"Expected 4 skills, found {len(skills)}: {[s.parent.name for s in skills]}"
+    assert len(skills) == 5, (
+        f"Expected 5 skills (aleph-diagnostics + 4 shims), found {len(skills)}: {[s.parent.name for s in skills]}"
     )
 
 
@@ -46,3 +46,31 @@ def test_agent_frontmatter(agents_dir):
         assert "name" in fm, f"{agent_md}: frontmatter missing 'name'"
         assert "description" in fm, f"{agent_md}: frontmatter missing 'description'"
         assert "model" in fm, f"{agent_md}: frontmatter missing 'model'"
+
+
+def test_aleph_diagnostics_and_shims_contract(skills_dir):
+    """aleph-diagnostics stays under budget, resolves refs, and legacy shims redirect cleanly."""
+    import re
+
+    ad = skills_dir / "aleph-diagnostics"
+    full = ad / "SKILL.md"
+    compact = ad / "SKILL-compact.md"
+    assert full.is_file() and compact.is_file()
+    assert (ad / "references" / "maturation-ladder.md").is_file()
+    assert (ad / "references" / "smoke-contracts.md").is_file()
+    assert len(full.read_bytes()) <= 6144
+    assert len(compact.read_bytes()) <= 2048
+    for p in (full, compact):
+        txt = p.read_text(encoding="utf-8")
+        assert not re.search(r"/(?:home|Users|root)/[A-Za-z0-9._-]+/", txt)
+        for target in re.findall(r"\[[^\]]+\]\(([^)#]+)\)", txt):
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
+            assert (p.parent / target).resolve().is_file(), f"Broken link in {p.name}: {target}"
+    for shim in ("runtime-diagnostics", "diagnostic-maturation", "smoke-test-design"):
+        stext = (skills_dir / shim / "SKILL.md").read_text(encoding="utf-8")
+        assert len(stext.encode("utf-8")) <= 2048
+        assert "interhelm:aleph-diagnostics" in stext
+        assert "deprecated" in stext.lower()
+    cuj = (skills_dir / "cuj-verification" / "SKILL.md").read_text(encoding="utf-8")
+    assert "Cujgel" in cuj and "deprecated" in cuj.lower()
