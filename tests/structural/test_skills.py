@@ -56,8 +56,12 @@ def test_aleph_diagnostics_and_shims_contract(skills_dir):
     full = ad / "SKILL.md"
     compact = ad / "SKILL-compact.md"
     assert full.is_file() and compact.is_file()
+    scaffold = ad / "references" / "scaffold.md"
+    assert scaffold.is_file()
     assert (ad / "references" / "maturation-ladder.md").is_file()
     assert (ad / "references" / "smoke-contracts.md").is_file()
+    scaffold_txt = scaffold.read_text(encoding="utf-8")
+    assert "/control/" in scaffold_txt and "CLAUDE.md" in scaffold_txt
     assert len(full.read_bytes()) <= 6144
     assert len(compact.read_bytes()) <= 2048
     for p in (full, compact):
