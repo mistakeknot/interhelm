@@ -78,3 +78,33 @@ def test_aleph_diagnostics_and_shims_contract(skills_dir):
         assert "deprecated" in stext.lower()
     cuj = (skills_dir / "cuj-verification" / "SKILL.md").read_text(encoding="utf-8")
     assert "Cujgel" in cuj and "deprecated" in cuj.lower()
+
+
+def _aleph_diagnostics_routing_violations(desc: str) -> list[str]:
+    """Validate routing anchors and conciseness for aleph-diagnostics description."""
+    violations: list[str] = []
+    if len(desc) > 220:
+        violations.append(f"description exceeds 220 chars ({len(desc)})")
+    lower = desc.lower()
+    for anchor in ("runtime diagnostics", "http health", "app-state", "smoke-test"):
+        if anchor not in lower:
+            violations.append(f"missing routing anchor {anchor!r}")
+    return violations
+
+
+def test_aleph_diagnostics_routing_description_and_planted_inversions(skills_dir):
+    """aleph-diagnostics frontmatter keeps HTTP health/app-state routing anchors within 220 chars."""
+    content = (skills_dir / "aleph-diagnostics" / "SKILL.md").read_text(encoding="utf-8")
+    fm = yaml.safe_load(content.split("---", 2)[1])
+    desc = str(fm["description"]).strip()
+    assert _aleph_diagnostics_routing_violations(desc) == []
+
+    # Planted-inversion negative controls: dropping HTTP health/app-state anchors or exceeding 220 chars fails.
+    dropped_health = desc.replace("HTTP health and app-state endpoints", "endpoints")
+    assert dropped_health != desc
+    dropped_violations = _aleph_diagnostics_routing_violations(dropped_health)
+    assert any("http health" in v for v in dropped_violations)
+    assert any("app-state" in v for v in dropped_violations)
+
+    overlong = desc + " " + ("x" * 20)
+    assert any("220" in v for v in _aleph_diagnostics_routing_violations(overlong))
