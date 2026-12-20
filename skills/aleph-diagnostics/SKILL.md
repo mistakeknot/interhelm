@@ -1,6 +1,6 @@
 ---
 name: aleph-diagnostics
-description: Unified runtime diagnostics, 6-level diagnostic server maturation, executable smoke-test contracts, and optional tmux agent health dashboard; supersedes interhelm:{runtime-diagnostics,diagnostic-maturation,smoke-test-design} and intermux:agents (CUJ verification delegates to Cujgel).
+description: Unified runtime diagnostics — add HTTP health and app-state endpoints (/diag), 6-level diagnostic server maturation, executable smoke-test contracts, and tmux agent health dashboard; supersedes runtime-diagnostics.
 ---
 
 # Aleph Diagnostics — Runtime Diagnostic Servers, Smoke Contracts & Agent Health
